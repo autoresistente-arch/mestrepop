@@ -92,6 +92,27 @@ figure{margin:0}
 figure img{display:block;width:100%;height:auto}
 .hero figure img{aspect-ratio:1/1;object-fit:cover;object-position:50% 20%}
 .logo-split img{max-width:340px;margin:0 auto}
+.portfolio-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:28px}
+.portfolio-kicker{margin:0 0 8px;color:var(--gold-text);font:800 .85rem var(--head);letter-spacing:.14em;text-transform:uppercase}
+.portfolio-heading h2{margin-bottom:0}
+.portfolio-heading .lead{max-width:35ch;margin:0;color:var(--muted)}
+.portfolio-carousel{max-width:640px;margin:0 auto}
+.portfolio-stage{position:relative;width:min(100%,480px);aspect-ratio:3/4;margin:0 auto;overflow:hidden;border:8px solid var(--highlight);border-radius:24px;background:var(--ink);box-shadow:0 24px 60px rgba(37,37,37,.16)}
+.portfolio-track{display:flex;height:100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.portfolio-slide{flex:0 0 100%;width:100%;height:100%;margin:0}
+.portfolio-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.portfolio-arrow{position:absolute;top:50%;display:grid;width:48px;height:48px;place-items:center;transform:translateY(-50%);border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.2);cursor:pointer}
+.portfolio-arrow:hover{background:var(--green);color:#fff}
+.portfolio-arrow svg{width:22px;height:22px}
+.portfolio-prev{left:16px}
+.portfolio-next{right:16px}
+.portfolio-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:480px;margin:18px auto 0}
+.portfolio-counter{color:var(--muted);font:700 .9rem var(--head);font-variant-numeric:tabular-nums}
+.portfolio-dots{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.portfolio-dot{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;transition:width .2s ease,background .2s ease}
+.portfolio-dot[aria-current="true"]{width:26px;background:var(--green)}
+.portfolio-rotation{flex:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--highlight);color:var(--ink);font:700 .8rem var(--head);cursor:pointer}
+.portfolio-rotation:hover{border-color:var(--green);color:var(--green)}
 @media (max-width:760px){.hero-grid,.split,.logo-split{grid-template-columns:1fr;gap:32px}.hero-grid figure{order:2}.logo-split img{max-width:260px}}
 footer{padding:36px 0;font:500 .9rem var(--head);color:var(--muted);border-top:1px solid var(--line)}
 
@@ -100,7 +121,18 @@ footer{padding:36px 0;font:500 .9rem var(--head);color:var(--muted);border-top:1
   .gingas div,.gingas div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}
   section{padding:60px 0}
   header.top b{display:none}
+  .portfolio-heading{display:block}
+  .portfolio-heading .lead{margin-top:14px}
+  .portfolio-stage{width:min(100%,420px);border-width:5px;border-radius:18px}
+  .portfolio-arrow{width:42px;height:42px}
+  .portfolio-prev{left:10px}
+  .portfolio-next{right:10px}
+  .portfolio-controls{gap:12px}
+  .portfolio-dots{gap:6px}
+  .portfolio-dot{width:7px;height:7px}
+  .portfolio-dot[aria-current="true"]{width:20px}
 }
+@media (prefers-reduced-motion:reduce){.portfolio-track,.portfolio-dot{transition:none}}
 </style>
 </head>
 <body>
@@ -202,9 +234,63 @@ footer{padding:36px 0;font:500 .9rem var(--head);color:var(--muted);border-top:1
 
 <section id="modelo-senior">
   <div class="wrap">
-    <h2>Modelo sênior: trabalhos fotográficos e audiovisuais</h2>
-    <p class="lead">Mestre Pop também atua profissionalmente como modelo sênior, em trabalhos fotográficos e audiovisuais.</p>
-    <p>Espaço reservado para portfólio: fotos, vídeos e contato para contratações.</p>
+    <div class="portfolio-heading">
+      <div>
+        <p class="portfolio-kicker">Portfólio</p>
+        <h2>Modelo sênior</h2>
+      </div>
+      <p class="lead">Trabalhos fotográficos e audiovisuais de Mestre Pop.</p>
+    </div>
+    <div class="portfolio-carousel" data-carousel role="region" aria-label="Portfólio fotográfico de Mestre Pop">
+      <div class="portfolio-stage">
+        <div class="portfolio-track">
+          <figure class="portfolio-slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 8">
+            <img src="assets/img/modelo%20senior/0f827d8a-8cf3-42e7-85de-0b3d0aed5a7a.jpg" alt="Mestre Pop em close-up, usando boné branco e óculos escuros." fetchpriority="high">
+          </figure>
+          <figure class="portfolio-slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 8" aria-hidden="true">
+            <img src="assets/img/modelo%20senior/10af719a-988e-4680-87d4-f9ac068194d9.jpg" alt="Mestre Pop em pé, usando terno claro em fundo preto." loading="lazy">
+          </figure>
+          <figure class="portfolio-slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 8" aria-hidden="true">
+            <img src="assets/img/modelo%20senior/630cf2a9-e6dc-4a56-abc6-825704d98aad.jpg" alt="Mestre Pop sorrindo, de gorro escuro e jaqueta jeans." loading="lazy">
+          </figure>
+          <figure class="portfolio-slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 8" aria-hidden="true">
+            <img src="assets/img/modelo%20senior/129710d5-760a-421d-b198-7f7eeddef412.jpg" alt="Mestre Pop sentado, usando camiseta branca." loading="lazy">
+          </figure>
+          <figure class="portfolio-slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 8" aria-hidden="true">
+            <img src="assets/img/modelo%20senior/a039c44b-ea25-4c6f-8e94-064d6909d576.jpg" alt="Retrato de Mestre Pop com boné branco e óculos, usando casaco claro." loading="lazy">
+          </figure>
+          <figure class="portfolio-slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 8" aria-hidden="true">
+            <img src="assets/img/modelo%20senior/ba061d28-f76b-475a-9e8d-742ad7424adc.jpg" alt="Mestre Pop sorrindo, de gorro escuro e jaqueta." loading="lazy">
+          </figure>
+          <figure class="portfolio-slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 8" aria-hidden="true">
+            <img src="assets/img/modelo%20senior/ddfb7061-8cd8-4bf0-9c8f-0d3c7987e5c4.jpg" alt="Mestre Pop sentado em pose descontraída, com boné e cardigan claros." loading="lazy">
+          </figure>
+          <figure class="portfolio-slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 8" aria-hidden="true">
+            <img src="assets/img/modelo%20senior/e86300f2-3087-4b53-84e7-ed052b5bdd2a.jpg" alt="Mestre Pop em pé, usando roupa azul-marinho." loading="lazy">
+          </figure>
+        </div>
+        <button class="portfolio-arrow portfolio-prev" type="button" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="portfolio-arrow portfolio-next" type="button" aria-label="Próxima foto">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="portfolio-controls">
+        <span class="portfolio-counter" data-counter aria-live="polite">01 / 08</span>
+        <div class="portfolio-dots" role="group" aria-label="Escolher foto">
+          <button class="portfolio-dot" type="button" aria-label="Ir para foto 1" aria-current="true" data-slide-to="0"></button>
+          <button class="portfolio-dot" type="button" aria-label="Ir para foto 2" data-slide-to="1"></button>
+          <button class="portfolio-dot" type="button" aria-label="Ir para foto 3" data-slide-to="2"></button>
+          <button class="portfolio-dot" type="button" aria-label="Ir para foto 4" data-slide-to="3"></button>
+          <button class="portfolio-dot" type="button" aria-label="Ir para foto 5" data-slide-to="4"></button>
+          <button class="portfolio-dot" type="button" aria-label="Ir para foto 6" data-slide-to="5"></button>
+          <button class="portfolio-dot" type="button" aria-label="Ir para foto 7" data-slide-to="6"></button>
+          <button class="portfolio-dot" type="button" aria-label="Ir para foto 8" data-slide-to="7"></button>
+        </div>
+        <button class="portfolio-rotation" type="button" data-rotation aria-label="Pausar avanço automático">Pausar</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -239,5 +325,79 @@ footer{padding:36px 0;font:500 .9rem var(--head);color:var(--muted);border-top:1
     <p class="footer-note">Lourival Fernando, Mestre Pop. Florianópolis, Santa Catarina.</p>
   </div>
 </footer>
+<script>
+(() => {
+  const carousel = document.querySelector("[data-carousel]");
+  if (!carousel) return;
+
+  const track = carousel.querySelector(".portfolio-track");
+  const slides = [...carousel.querySelectorAll(".portfolio-slide")];
+  const dots = [...carousel.querySelectorAll(".portfolio-dot")];
+  const counter = carousel.querySelector("[data-counter]");
+  const rotationButton = carousel.querySelector("[data-rotation]");
+  let current = 0;
+  let rotationEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let hovering = false;
+  let focused = false;
+  let rotationTimer;
+
+  const showSlide = (index) => {
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    slides.forEach((slide, i) => slide.setAttribute("aria-hidden", String(i !== current)));
+    dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === current)));
+    counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  };
+
+  const syncRotation = () => {
+    window.clearInterval(rotationTimer);
+    if (rotationEnabled && !hovering && !focused) {
+      rotationTimer = window.setInterval(() => showSlide(current + 1), 3500);
+    }
+  };
+  const updateRotationButton = () => {
+    rotationButton.textContent = rotationEnabled ? "Pausar" : "Continuar";
+    rotationButton.setAttribute("aria-label", `${rotationEnabled ? "Pausar" : "Retomar"} avanço automático do carrossel`);
+  };
+
+  carousel.querySelector(".portfolio-prev").addEventListener("click", () => {
+    showSlide(current - 1);
+    syncRotation();
+  });
+  carousel.querySelector(".portfolio-next").addEventListener("click", () => {
+    showSlide(current + 1);
+    syncRotation();
+  });
+  dots.forEach((dot, i) => dot.addEventListener("click", () => {
+    showSlide(i);
+    syncRotation();
+  }));
+  rotationButton.addEventListener("click", () => {
+    rotationEnabled = !rotationEnabled;
+    updateRotationButton();
+    syncRotation();
+  });
+  carousel.addEventListener("mouseenter", () => {
+    hovering = true;
+    syncRotation();
+  });
+  carousel.addEventListener("mouseleave", () => {
+    hovering = false;
+    syncRotation();
+  });
+  carousel.addEventListener("focusin", () => {
+    focused = true;
+    syncRotation();
+  });
+  carousel.addEventListener("focusout", (event) => {
+    if (!carousel.contains(event.relatedTarget)) {
+      focused = false;
+      syncRotation();
+    }
+  });
+  updateRotationButton();
+  syncRotation();
+})();
+</script>
 </body>
 </html>
