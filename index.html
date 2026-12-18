@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mestre Pop — Lourival Fernando</title>
-<meta name="claude:search" content="Site pessoal do Mestre Pop (Lourival Fernando), mestre de capoeira de Florianópolis. Apresenta a Capoeira Híbrida (método Angola do Meio), a Capocalistenia, o trabalho como modelo sênior e o Espaço Transcultural Aruandê. Visual sóbrio, em tons de mar e madeira.">
+<meta name="claude:search" content="Site pessoal do Mestre Pop (Lourival Fernando), mestre de capoeira de Florianópolis. Apresenta a Capoeira Híbrida (método Angola do Meio), a Capocalistenia, o trabalho como modelo sênior e o Espaço Transcultural Aruandê. Visual sóbrio em off-white, grafite, verde-oliva e dourado discreto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F2F4F1; --surface:#E4E9E3; --ink:#10212A; --muted:#44575F;
-  --sea:#0F2A33; --on-sea:#EAF0EC; --gold:#A8731A; --gold-on-sea:#E0A93E; --green:#2F6B4F; --line:#C5CEC7;
+  --bg:#F5F3EF; --surface:#E5E5E2; --highlight:#FFFFFF; --ink:#252525; --muted:#5D5C58;
+  --sea:#252525; --on-sea:#FFFFFF; --gold:#B69A62; --gold-text:#75603B; --gold-on-sea:#B69A62; --green:#68765A; --line:#D4D2CC;
   --head:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
   --body:'Source Serif 4',Georgia,'Times New Roman',serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#0C1A20;--surface:#14262D;--ink:#E6EDE8;--muted:#A3B4B0;--sea:#071217;--gold:#E0A93E;--green:#7CC4A0;--line:#27404A;color-scheme:dark}
+  :root:not([data-theme="light"]){--bg:#0C1A20;--surface:#14262D;--highlight:#14262D;--ink:#E6EDE8;--muted:#A3B4B0;--sea:#071217;--gold:#E0A93E;--gold-text:#E0A93E;--gold-on-sea:#E0A93E;--green:#7CC4A0;--line:#27404A;color-scheme:dark}
 }
-:root[data-theme="dark"]{--bg:#0C1A20;--surface:#14262D;--ink:#E6EDE8;--muted:#A3B4B0;--sea:#071217;--gold:#E0A93E;--green:#7CC4A0;--line:#27404A;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#14262D;--highlight:#14262D;--ink:#E6EDE8;--muted:#A3B4B0;--sea:#071217;--gold:#E0A93E;--gold-text:#E0A93E;--gold-on-sea:#E0A93E;--green:#7CC4A0;--line:#27404A;color-scheme:dark}
 *{box-sizing:border-box}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
@@ -49,14 +49,14 @@ section{padding:84px 0;border-top:1px solid var(--line)}
 section h2{font-weight:800;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em;margin-bottom:28px}
 .lead{font-size:1.3rem;line-height:1.55}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
-.facts li{border:1px solid var(--line);padding:6px 14px;border-radius:999px;font:500 .95rem var(--head)}
+.facts li{background:var(--highlight);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font:500 .95rem var(--head)}
 
 .gingas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:36px 0;border-top:3px solid var(--ink)}
 .gingas div{padding:22px 22px 26px 0}
 .gingas div+div{padding-left:22px;border-left:1px solid var(--line)}
 .gingas h3{font-size:1.4rem;margin-bottom:8px}
 .gingas p{font-size:1rem;color:var(--muted);margin:0}
-.gingas small{font:500 .85rem var(--head);color:var(--gold)}
+.gingas small{font:500 .85rem var(--head);color:var(--gold-text)}
 
 h3.sub{font-size:1.35rem;margin:40px 0 14px}
 ul.clean{margin:0 0 1em;padding:0;list-style:none;max-width:64ch}
@@ -68,7 +68,7 @@ ul.clean li::before{content:"";position:absolute;left:0;top:1.2em;width:12px;hei
 
 .modules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;margin:20px 0;list-style:none;counter-reset:m}
 .modules li{background:var(--surface);padding:20px;counter-increment:m;font:500 1.1rem var(--head)}
-.modules li::before{content:"Módulo " counter(m);display:block;color:var(--gold);font-size:.9rem;margin-bottom:6px}
+.modules li::before{content:"Módulo " counter(m);display:block;color:var(--gold-text);font-size:.9rem;margin-bottom:6px}
 
 .dark-band{background:var(--sea);color:var(--on-sea);border:0}
 .dark-band h2{color:var(--on-sea)}
